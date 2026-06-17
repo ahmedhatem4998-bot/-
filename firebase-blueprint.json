@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Group": {
+      "title": "Group",
+      "description": "A study group or class",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "time": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "userId", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student in a group",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "groupId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "groupId", "userId", "createdAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance record for a student on a specific date",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent"] },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "groupId", "date", "status", "userId", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment record for a student",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "groupId", "amount", "date", "userId", "createdAt"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Grade record for a student exam or assignment",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "title": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "groupId", "title", "score", "maxScore", "date", "userId", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Teacher task",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "completed", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" }
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" }
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" }
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" }
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" }
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" }
+    }
+  }
+}

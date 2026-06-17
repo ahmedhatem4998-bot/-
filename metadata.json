@@ -1,0 +1,6 @@
+{
+  "name": "YAFA Student Management",
+  "description": "A comprehensive student management system for teachers, supporting groups, attendance, and grades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
